@@ -1,0 +1,15 @@
+# secrets and local runtime state
+auths/
+local/
+config.yaml
+*.tmp
+*.tmp.json
+*.log
+__pycache__/
+*.pyc
+
+# build outputs / binaries
+dist/
+*.exe
+*.exe~
+*.zip
