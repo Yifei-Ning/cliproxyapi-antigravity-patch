@@ -2,6 +2,7 @@
 auths/
 local/
 config.yaml
+!examples/config.yaml
 *.tmp
 *.tmp.json
 *.log

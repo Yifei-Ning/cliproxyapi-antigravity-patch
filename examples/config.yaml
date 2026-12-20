@@ -1,0 +1,37 @@
+config-version: 8
+server:
+  host: "0.0.0.0"
+  port: 8317
+access:
+  api-keys:
+    - "REPLACE_WITH_YOUR_API_KEY"
+oauth:
+  # 建议写绝对路径，例如 "C:/cliproxyapi/auths"
+  auth-dir: "C:/path/to/your/auths"
+  providers:
+    antigravity:
+      aicode-endpoint-mode: "v1internal"
+      antigravity-credits: true
+  # 可选：把旧 agy 模型 id gemini-pro-orchestrator 映射到上游的 g1-pro 变体
+  model-alias:
+    antigravity:
+      - name: "gemini-pro-orchestrator-g1-pro"
+        alias: "gemini-pro-orchestrator"
+        display-name: "Orchestrator (Carbon)"
+        fork: true
+        force-mapping: true
+requests:
+  # 需要代理访问 Google 时填写，例如 "http://127.0.0.1:7890"；直连则留空或删除本行
+  proxy-url: ""
+  streaming:
+    keepalive-seconds: 15
+    bootstrap-retries: 1
+    send-keepalive-before-ft: true
+routing:
+  retry:
+    request-retry: 2
+    max-retry-interval: 10
+observability:
+  logs:
+    debug: false
+    request-log: false
